@@ -9,12 +9,7 @@ import org.openjdk.jmh.infra.Blackhole;
 public class SampleBenchmark {
 
   @Benchmark
-  public void fibClassic(Blackhole bh, BenchmarkState state) {
-    bh.consume(Fib.fibClassic(state.nextCallValue()));
-  }
-
-  @Benchmark
-  public void fibTailRec(Blackhole bh, BenchmarkState state) {
-    bh.consume(Fib.tailRecFib(state.nextCallValue()));
+  public void jackson(Blackhole bh, BenchmarkApis apis, BenchmarkTestData testData) {
+    bh.consume(apis.jacksonFramework().extractRelevantKeys(testData.nextCallValue()));
   }
 }

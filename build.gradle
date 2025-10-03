@@ -12,6 +12,9 @@ repositories {
 }
 
 dependencies {
+    // JSON Libs
+    implementation libs.jackson.databind
+
     // Unit Tests
     testImplementation libs.junit.jupiter
     testImplementation libs.assertj.core
