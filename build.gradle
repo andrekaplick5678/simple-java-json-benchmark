@@ -1,5 +1,7 @@
 plugins {
     id 'java'
+    // JMH
+    alias(libs.plugins.jmh)
 }
 
 group = 'de.andre.json'
@@ -10,6 +12,7 @@ repositories {
 }
 
 dependencies {
+    // Unit Tests
     testImplementation libs.junit.jupiter
     testImplementation libs.assertj.core
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -17,4 +20,11 @@ dependencies {
 
 test {
     useJUnitPlatform()
+}
+
+// see https://github.com/melix/jmh-gradle-plugin
+jmh {
+    warmupIterations = 2
+    iterations = 5
+    fork = 1
 }
