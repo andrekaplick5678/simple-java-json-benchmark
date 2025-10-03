@@ -1,0 +1,11 @@
+[versions]
+
+junitJupiterVersion = "6.0.0"
+assertjVersion = "3.27.6"
+
+[libraries]
+## test libraries
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junitJupiterVersion" }
+assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertjVersion" }
+
+[plugins]
