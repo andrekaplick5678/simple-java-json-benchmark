@@ -27,4 +27,6 @@ public interface CommonEventSearchKeysExtractor {
       ".entity.positions.salesOrderPositionItems.id",
       ".salesOrderPositionItems.id"
   );
+
+  Set<String> extractKeysFromJson(byte[] json);
 }
