@@ -13,4 +13,10 @@ public class SampleBenchmark {
       BenchmarkTestData testData) {
     bh.consume(apis.processorMessageStoreOrg().preProcessMessage(testData.nextCallValue()));
   }
+
+  @Benchmark
+  public void processorWithByteArrays(Blackhole bh, BenchmarkApis apis,
+      BenchmarkTestData testData) {
+    bh.consume(apis.processorWithByteArrays().preProcessMessage(testData.nextCallValue()));
+  }
 }
