@@ -4,6 +4,9 @@ import java.util.Set;
 
 public interface CommonEventSearchKeysExtractor {
 
+  String CLOUD_EVENT_HEADER_PREFIX = "ce_";
+  String HEADER_KEY_SPLUNK_RELEVANT = "splunkRelevant";
+
   Set<String> INDEXED_FIELD_NAMES = Set.of(
       "partnerVariationId",
       "packageId",

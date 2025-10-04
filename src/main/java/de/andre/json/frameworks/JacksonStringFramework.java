@@ -1,25 +1,22 @@
 package de.andre.json.frameworks;
 
+import static de.andre.json.frameworks.CommonEventSearchKeysExtractor.INDEXED_FIELD_NAMES;
+import static de.andre.json.frameworks.CommonEventSearchKeysExtractor.INDEXED_PATHS;
+
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonToken;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.Deque;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.Set;
 
-public class JacksonStringFramework implements CommonEventSearchKeysExtractor {
+public class JacksonStringFramework {
 
   private final ObjectMapper objectMapper = new ObjectMapper();
 
-  @Override
-  public Set<String> extractKeysFromJson(byte[] json) {
-    return extractKeysFromJson(new String(json, StandardCharsets.UTF_8));
-  }
-
-  private Set<String> extractKeysFromJson(String json) {
+  public Set<String> extractKeysFromJson(String json) {
     Set<String> searchValues = new HashSet<>();
     try {
       JsonParser jsonParser = objectMapper.createParser(json);

@@ -9,12 +9,8 @@ import org.openjdk.jmh.infra.Blackhole;
 public class SampleBenchmark {
 
   @Benchmark
-  public void jacksonString(Blackhole bh, BenchmarkApis apis, BenchmarkTestData testData) {
-    bh.consume(apis.jacksonStringFramework().extractKeysFromJson(testData.nextCallValue()));
-  }
-
-  @Benchmark
-  public void jacksonByteArray(Blackhole bh, BenchmarkApis apis, BenchmarkTestData testData) {
-    bh.consume(apis.jacksonByteArrayFramework().extractKeysFromJson(testData.nextCallValue()));
+  public void processorMessageStoreOrg(Blackhole bh, BenchmarkApis apis,
+      BenchmarkTestData testData) {
+    bh.consume(apis.processorMessageStoreOrg().preProcessMessage(testData.nextCallValue()));
   }
 }

@@ -1,6 +1,6 @@
 package de.andre.json;
 
-import java.nio.charset.StandardCharsets;
+import de.andre.kafka.ConsumerRecord;
 import java.util.ArrayList;
 import java.util.List;
 import org.openjdk.jmh.annotations.Scope;
@@ -10,21 +10,21 @@ import org.openjdk.jmh.annotations.State;
 @State(Scope.Thread)
 public class BenchmarkTestData {
 
-  List<byte[]> jsonTexts;
+  List<ConsumerRecord> data;
   int currentIndex = 0;
 
   @Setup
   public void prepare() {
-    jsonTexts = new ArrayList<>();
-    for (int i = 0; i < 1_000; i++) {
-      jsonTexts.add(new JsonTestDataCreator().jsonText().getBytes(StandardCharsets.UTF_8));
+    data = new ArrayList<>();
+    for (int i = 0; i < 3_000; i++) {
+      data.add(new KafkaTestDataCreator().consumerRecord());
     }
   }
 
-  public byte[] nextCallValue() {
-    if (currentIndex >= jsonTexts.size()) {
+  public ConsumerRecord nextCallValue() {
+    if (currentIndex >= data.size()) {
       currentIndex = 0;
     }
-    return jsonTexts.get(currentIndex);
+    return data.get(currentIndex);
   }
 }
