@@ -11,12 +11,18 @@ public class SampleBenchmark {
   @Benchmark
   public void processorMessageStoreOrg(Blackhole bh, BenchmarkApis apis,
       BenchmarkTestData testData) {
-    bh.consume(apis.processorMessageStoreOrg().preProcessMessage(testData.nextCallValue()));
+    var obj = apis.processorMessageStoreOrg()
+        .preProcessMessage(testData.nextCallValue());
+    bh.consume(obj.s3PlainPayloadChunkProviders());
+    bh.consume(obj.keys());
   }
 
   @Benchmark
   public void processorWithByteArrays(Blackhole bh, BenchmarkApis apis,
       BenchmarkTestData testData) {
-    bh.consume(apis.processorWithByteArrays().preProcessMessage(testData.nextCallValue()));
+    var obj = apis.processorWithByteArrays()
+        .preProcessMessage(testData.nextCallValue());
+    bh.consume(obj.s3PlainPayloadChunkProviders());
+    bh.consume(obj.keys());
   }
 }

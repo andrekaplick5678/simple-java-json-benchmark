@@ -20,7 +20,7 @@ public class ProcessorWithByteArrays implements SingleMessageProcessor {
 
   public CompiledMessage preProcessMessage(ConsumerRecord record) {
     try {
-      byte[] s3Payload = mapToMessagePayload(record.payload(), record);
+      ByteArrayChunks s3Payload = mapToMessagePayload(record.payload(), record);
       Set<String> keys = JACKSON_FRAMEWORK.extractKeysFromJson(record.payload());
 
       return new CompiledMessage(s3Payload, keys);
@@ -33,7 +33,7 @@ public class ProcessorWithByteArrays implements SingleMessageProcessor {
   private static final byte[] MIDDLE = ",\n".getBytes(StandardCharsets.UTF_8);
   private static final byte[] SUFFIX = "}".getBytes(StandardCharsets.UTF_8);
 
-  static byte[] mapToMessagePayload(
+  static ByteArrayChunks mapToMessagePayload(
       byte[] event,
       ConsumerRecord record
   ) throws JsonProcessingException {
@@ -41,43 +41,30 @@ public class ProcessorWithByteArrays implements SingleMessageProcessor {
     String header = OBJECT_MAPPER.writeValueAsString(allHeaders);
 
     if (event == null || event.length == 0) {
-      return concatByteArrays(PREFIX, header.getBytes(StandardCharsets.UTF_8), SUFFIX);
+      return ByteArrayChunks.of(
+          ByteArrayChunk.ofFull(PREFIX),
+          ByteArrayChunk.ofFull(header.getBytes(StandardCharsets.UTF_8)),
+          ByteArrayChunk.ofFull(SUFFIX)
+      );
     }
 
-    int idx = indexOf(event, JSON_START_BYTE);
+    int idx = indexOfJsonStart(event);
     if (idx >= 0) {
-      return concatByteArraysCutBytesOfLastElement(PREFIX, header.getBytes(StandardCharsets.UTF_8),
-          MIDDLE, event, idx + 1);
+      return ByteArrayChunks.of(
+          ByteArrayChunk.ofFull(PREFIX),
+          ByteArrayChunk.ofFull(header.getBytes(StandardCharsets.UTF_8)),
+          ByteArrayChunk.ofFull(MIDDLE),
+          ByteArrayChunk.ofChunkWithOffset(event, idx + 1)
+      );
     }
 
     // event is not a valid JSON, do not add headers
-    return event;
+    return ByteArrayChunks.of(ByteArrayChunk.ofFull(event));
   }
 
-  private static byte[] concatByteArraysCutBytesOfLastElement(byte[] a, byte[] b,
-      byte[] c, byte[] last, int index) {
-    int lenLast = last.length - index;
-    int sumLen = a.length + b.length + c.length + lenLast;
-    byte[] bytes = new byte[sumLen];
-    System.arraycopy(a, 0, bytes, 0, a.length);
-    System.arraycopy(b, 0, bytes, a.length, b.length);
-    System.arraycopy(c, 0, bytes, a.length + b.length, c.length);
-    System.arraycopy(last, index, bytes, a.length + b.length + c.length, lenLast);
-    return bytes;
-  }
-
-  private static byte[] concatByteArrays(byte[] a, byte[] b, byte[] c) {
-    int sumLen = a.length + b.length + c.length;
-    byte[] bytes = new byte[sumLen];
-    System.arraycopy(a, 0, bytes, 0, a.length);
-    System.arraycopy(b, 0, bytes, a.length, b.length);
-    System.arraycopy(c, 0, bytes, a.length + b.length, c.length);
-    return bytes;
-  }
-
-  private static int indexOf(byte[] event, byte ch) {
+  private static int indexOfJsonStart(byte[] event) {
     for (int idx = 0; idx < event.length; idx++) {
-      if (event[idx] == ch) {
+      if (event[idx] == JSON_START_BYTE) {
         return idx;
       }
     }

@@ -23,7 +23,8 @@ public class ProcessorMessageStoreOrg implements SingleMessageProcessor {
       String s3Payload = mapToMessagePayload(event, record);
       Set<String> keys = JACKSON_STRING_FRAMEWORK.extractKeysFromJson(event);
 
-      return new CompiledMessage(s3Payload.getBytes(StandardCharsets.UTF_8), keys);
+      ByteArrayChunk s3Chunk = ByteArrayChunk.ofFull(s3Payload.getBytes(StandardCharsets.UTF_8));
+      return new CompiledMessage(ByteArrayChunks.of(s3Chunk), keys);
     } catch (Exception ex) {
       throw new IllegalArgumentException(ex);
     }

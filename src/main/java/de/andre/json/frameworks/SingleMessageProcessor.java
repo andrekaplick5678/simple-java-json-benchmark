@@ -8,9 +8,12 @@ public interface SingleMessageProcessor {
   CompiledMessage preProcessMessage(ConsumerRecord record);
 
   record CompiledMessage(
-      byte[] s3PlainPayload,
+      ByteArrayChunks s3PlainPayloadChunkProviders,
       Set<String> keys
   ) {
 
+    public byte[] s3PlainPayloadBytes() {
+      return s3PlainPayloadChunkProviders.allBytesIneffective();
+    }
   }
 }

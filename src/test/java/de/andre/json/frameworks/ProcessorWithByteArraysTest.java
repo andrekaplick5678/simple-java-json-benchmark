@@ -38,7 +38,7 @@ class ProcessorWithByteArraysTest {
 
     var result = sut.preProcessMessage(consumerRecord);
 
-    assertThat(result.s3PlainPayload())
+    assertThat(result.s3PlainPayloadBytes())
         .asString(StandardCharsets.UTF_8)
         .isEqualTo(EXPECTED_JSON);
     assertThat(result.keys())
