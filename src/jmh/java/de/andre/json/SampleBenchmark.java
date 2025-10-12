@@ -10,11 +10,21 @@ public class SampleBenchmark {
 
   @Benchmark
   public void jacksonString(Blackhole bh, BenchmarkApis apis, BenchmarkTestData testData) {
-    bh.consume(apis.jacksonStringFramework().extractKeysFromJson(testData.nextCallValue()));
+    bh.consume(apis.jacksonFramework().parseDtoFromString(testData.nextJsonText()));
   }
 
   @Benchmark
   public void jacksonByteArray(Blackhole bh, BenchmarkApis apis, BenchmarkTestData testData) {
-    bh.consume(apis.jacksonByteArrayFramework().extractKeysFromJson(testData.nextCallValue()));
+    bh.consume(apis.jacksonFramework().parseDto(testData.nextJsonByteArray()));
+  }
+
+  @Benchmark
+  public void fastJson2String(Blackhole bh, BenchmarkApis apis, BenchmarkTestData testData) {
+    bh.consume(apis.fastJson2Framework().parseDtoFromString(testData.nextJsonText()));
+  }
+
+  @Benchmark
+  public void fastJson2ByteArray(Blackhole bh, BenchmarkApis apis, BenchmarkTestData testData) {
+    bh.consume(apis.fastJson2Framework().parseDto(testData.nextJsonByteArray()));
   }
 }

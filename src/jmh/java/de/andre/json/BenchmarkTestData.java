@@ -10,21 +10,32 @@ import org.openjdk.jmh.annotations.State;
 @State(Scope.Thread)
 public class BenchmarkTestData {
 
-  List<byte[]> jsonTexts;
+  List<byte[]> jsonAsBytes;
+  List<String> jsonAsString;
   int currentIndex = 0;
 
   @Setup
   public void prepare() {
-    jsonTexts = new ArrayList<>();
+    jsonAsBytes = new ArrayList<>();
+    jsonAsString = new ArrayList<>();
     for (int i = 0; i < 1_000; i++) {
-      jsonTexts.add(new JsonTestDataCreator().jsonText().getBytes(StandardCharsets.UTF_8));
+      String jsonAsText = new JsonTestDataCreator().jsonText();
+      jsonAsString.add(jsonAsText);
+      jsonAsBytes.add(jsonAsText.getBytes(StandardCharsets.UTF_8));
     }
   }
 
-  public byte[] nextCallValue() {
-    if (currentIndex >= jsonTexts.size()) {
+  public String nextJsonText() {
+    if (currentIndex >= jsonAsString.size()) {
       currentIndex = 0;
     }
-    return jsonTexts.get(currentIndex);
+    return jsonAsString.get(currentIndex);
+  }
+
+  public byte[] nextJsonByteArray() {
+    if (currentIndex >= jsonAsBytes.size()) {
+      currentIndex = 0;
+    }
+    return jsonAsBytes.get(currentIndex);
   }
 }

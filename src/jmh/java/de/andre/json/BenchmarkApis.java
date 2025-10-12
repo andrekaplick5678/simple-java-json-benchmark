@@ -1,7 +1,7 @@
 package de.andre.json;
 
-import de.andre.json.frameworks.JacksonByteArrayFramework;
-import de.andre.json.frameworks.JacksonStringFramework;
+import de.andre.json.frameworks.fastjson2.FastJson2Framework;
+import de.andre.json.frameworks.jackson.JacksonFramework;
 import org.openjdk.jmh.annotations.Scope;
 import org.openjdk.jmh.annotations.Setup;
 import org.openjdk.jmh.annotations.State;
@@ -9,20 +9,20 @@ import org.openjdk.jmh.annotations.State;
 @State(Scope.Thread)
 public class BenchmarkApis {
 
-  private JacksonStringFramework jacksonStringFramework;
-  private JacksonByteArrayFramework jacksonByteArrayFramework;
+  private JacksonFramework jacksonFramework;
+  private FastJson2Framework fastJson2Framework;
 
   @Setup
   public void prepare() {
-    jacksonStringFramework = new JacksonStringFramework();
-    jacksonByteArrayFramework = new JacksonByteArrayFramework();
+    jacksonFramework = new JacksonFramework();
+    fastJson2Framework = new FastJson2Framework();
   }
 
-  public JacksonStringFramework jacksonStringFramework() {
-    return jacksonStringFramework;
+  public JacksonFramework jacksonFramework() {
+    return jacksonFramework;
   }
 
-  public JacksonByteArrayFramework jacksonByteArrayFramework() {
-    return jacksonByteArrayFramework;
+  public FastJson2Framework fastJson2Framework() {
+    return fastJson2Framework;
   }
 }

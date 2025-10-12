@@ -1,11 +1,8 @@
 package de.andre.json;
 
-import java.util.Random;
 import java.util.UUID;
 
 public class JsonTestDataCreator {
-
-  private final Random random = new Random(1047);
 
   public String jsonText() {
     return """
