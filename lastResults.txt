@@ -1,0 +1,5 @@
+Benchmark                            Mode  Cnt       Score      Error  Units
+SampleBenchmark.fastJson2ByteArray  thrpt    5  138926,840 ±  720,683  ops/s
+SampleBenchmark.fastJson2String     thrpt    5  147197,417 ± 1573,088  ops/s
+SampleBenchmark.jacksonByteArray    thrpt    5   84245,842 ±  425,803  ops/s
+SampleBenchmark.jacksonString       thrpt    5   64094,563 ±  634,423  ops/s
