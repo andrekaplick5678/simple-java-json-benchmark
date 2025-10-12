@@ -1,0 +1,4 @@
+Benchmark                                          Mode  Cnt      Score     Error  Units
+SampleBenchmark.processorMessageStoreOrg          thrpt    5  35090,307 ± 129,697  ops/s
+SampleBenchmark.processorWithFastJson2ByteArrays  thrpt    5  58288,709 ± 347,112  ops/s
+SampleBenchmark.processorWithJacksonByteArrays    thrpt    5  65834,822 ± 395,363  ops/s

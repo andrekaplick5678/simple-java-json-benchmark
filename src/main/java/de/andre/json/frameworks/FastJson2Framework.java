@@ -6,41 +6,20 @@ import static de.andre.json.frameworks.CommonEventSearchKeysExtractor.INDEXED_PA
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
-import java.io.IOException;
 import java.util.HashSet;
-import java.util.Map.Entry;
 import java.util.Set;
 
 public class FastJson2Framework {
 
   public Set<String> extractKeysFromJson(byte[] json) {
     Set<String> searchValues = new HashSet<>();
-    try {
-      JSONObject root = JSON.parseObject(json);
-      addSearchKeysGeneric(searchValues, null, root);
-    } catch (IOException e) {
-      throw new IllegalArgumentException(e);
-    }
+    JSONObject root = JSON.parseObject(json);
+    addSearchKeysGeneric(searchValues, null, root);
     return searchValues;
   }
 
-  public Set<String> extractKeysFromJson(String json) {
-    Set<String> searchValues = new HashSet<>();
-    try {
-      JSONObject root = JSON.parseObject(json);
-      addSearchKeysGeneric(searchValues, null, root);
-    } catch (IOException e) {
-      throw new IllegalArgumentException(e);
-    }
-    return searchValues;
-  }
-
-  private void addSearchKeysGeneric(Set<String> searchValues, String currentPath, JSONObject root)
-      throws IOException {
-
-    for (Entry<String, Object> entry : root.entrySet()) {
-      String currentFieldName = entry.getKey();
-      Object fieldValue = entry.getValue();
+  private void addSearchKeysGeneric(Set<String> searchValues, String currentPath, JSONObject root) {
+    root.forEach((currentFieldName, fieldValue) -> {
       if (fieldValue instanceof JSONObject subObject) {
         String newCurrentPath = createNewPath(currentPath, currentFieldName);
         addSearchKeysGeneric(searchValues, newCurrentPath, subObject);
@@ -62,7 +41,7 @@ public class FastJson2Framework {
           }
         }
       }
-    }
+    });
   }
 
   private static String createNewPath(String currentPath, String currentFieldName) {
