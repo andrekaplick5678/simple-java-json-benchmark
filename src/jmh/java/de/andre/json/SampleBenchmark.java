@@ -18,9 +18,18 @@ public class SampleBenchmark {
   }
 
   @Benchmark
-  public void processorWithByteArrays(Blackhole bh, BenchmarkApis apis,
+  public void processorWithJacksonByteArrays(Blackhole bh, BenchmarkApis apis,
       BenchmarkTestData testData) {
-    var obj = apis.processorWithByteArrays()
+    var obj = apis.processorWithJacksonByteArrays()
+        .preProcessMessage(testData.nextCallValue());
+    bh.consume(obj.s3PlainPayloadChunkProviders());
+    bh.consume(obj.keys());
+  }
+
+  @Benchmark
+  public void processorWithFastJson2ByteArrays(Blackhole bh, BenchmarkApis apis,
+      BenchmarkTestData testData) {
+    var obj = apis.processorWithFastJson2ByteArrays()
         .preProcessMessage(testData.nextCallValue());
     bh.consume(obj.s3PlainPayloadChunkProviders());
     bh.consume(obj.keys());

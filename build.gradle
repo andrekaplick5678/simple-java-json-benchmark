@@ -14,6 +14,7 @@ repositories {
 dependencies {
     // JSON Libs
     implementation libs.jackson.databind
+    implementation libs.fastJson2
 
     // Unit Tests
     testImplementation libs.junit.jupiter

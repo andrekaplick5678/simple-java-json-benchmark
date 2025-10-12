@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 
-public class ProcessorWithByteArrays implements SingleMessageProcessor {
+public class ProcessorWithJacksonByteArrays implements SingleMessageProcessor {
 
   private static final JacksonByteArrayFramework JACKSON_FRAMEWORK = new JacksonByteArrayFramework();
   private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();

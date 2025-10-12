@@ -11,7 +11,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-class ProcessorWithByteArraysTest {
+class ProcessorWithJacksonByteArraysTest {
 
   private static final byte[] JSON = """
       {"id": "aa","partnerVariationId": "12232-2322","sku": "34324rt-43423"}
@@ -33,7 +33,7 @@ class ProcessorWithByteArraysTest {
 
   @Test
   void shouldPreProcessEvent() {
-    ProcessorWithByteArrays sut = new ProcessorWithByteArrays();
+    ProcessorWithJacksonByteArrays sut = new ProcessorWithJacksonByteArrays();
     ConsumerRecord consumerRecord = new ConsumerRecord("item-data", 1, HEADERS, JSON);
 
     var result = sut.preProcessMessage(consumerRecord);
